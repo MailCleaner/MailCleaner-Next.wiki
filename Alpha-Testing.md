@@ -1,5 +1,3 @@
-# Alpha Testing
-
 We are currently operating this repository in an open Alpha and are accepting feedback from all those interested in checking out the new version.
 
 ## What to expect from the Alpha
