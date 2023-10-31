@@ -8,22 +8,7 @@ To use this installation method, you will first need an existing Debian Bookworm
 
     https://www.debian.org/distrib/
 
-We recommend using a minimal image:
-
-    * ISO - https://cdimage.debian.org/debian-cd/current/amd64/iso-cd/debian-12.0.0-amd64-netinst.iso
-    * QCOW2 - https://cloud.debian.org/images/cloud/bookworm/latest/debian-12-genericcloud-amd64.qcow2
-
 We recommend at least 8GB of RAM and 2 CPU cores.
-
-### ISO
-
-Follow through the installation wizard and Debian's installation instructions.
-
-### Other
-
-Currently the only VM version being tested is the QCOW2 image using `libvirtd`. If you have experience with any other image type or hypervisor, we are willing to accept contributions to this guide.
-
-Debian provides special images for certain cloud hosts (eg. AWS and Azure). You should be able to follow the instructions for those services to get Debian running and to install MailCleaner-Next on top, but it is uncertain whether this will be a supported deployment method long-term.
 
 ## Install Git
 
@@ -46,25 +31,22 @@ Run installation script:
 
 ```
 cd /usr/mailcleaner/
-debian-bootstrap/install-mailcleaner.sh
+debian-bootstrap/install.sh
 ```
 
 ## Configure
 
-Run the first-run installer:
-
-```
-scripts/installer/installer.pl
-```
+The previous command will automatically run the first-time configuration wizard as well, which will, in turn, launch the actual mailcleaner installation script and all of it's child scripts. Go through all of the menu options (unless marked as optional).
 
 ## (optional) Clone Existing Installation
 
-If you already have a MailCleaner installation, you can clone each host one-to-one using the [upgrading](/MailCleaner/MailCleaner-Next/wiki/Upgrading-Guide) guide.
+**WARNING: This is not yet tested. At the very least, this version is not ready to be treated as a proper migration for production use. You may wish to test the cloning to see how everything works with your old settings, but do not decommission your existing host.**
 
+If you already have a MailCleaner installation, you can clone each host one-to-one using the [upgrading](/MailCleaner/MailCleaner-Next/wiki/Upgrading-Guide) guide.
 
 ## Bugs
 
-Be aware that this version of MailCleaner, and the installation script are still in development and we can provide no guarantees on stability or complete functionality. You should expect bugs. We appreciate anyone who opts to help us test the new release and welcome all bug reports as [Issues](/MailCleaner/MailCleaner-Next/issues) in our GitHub repository.
+Be aware that this version of MailCleaner, and the installation script are still in development and we can provide no guarantees on stability or complete functionality. [You should expect bugs](MailCleaner/MailCleaner-Next/wiki/Alpha-Testing#what-to-expect-from-the-alpha). We appreciate anyone who opts to help us test the new release and welcome all bug reports as [Issues](/MailCleaner/MailCleaner-Next/issues) in our GitHub repository.
 
 Please check to see if there is an existing issue related to your problem and feel free to comment on that thread before opening a duplicate.
 
