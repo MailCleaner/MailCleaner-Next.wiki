@@ -46,7 +46,7 @@ If you already have a MailCleaner installation, you can clone each host one-to-o
 
 ## Bugs
 
-Be aware that this version of MailCleaner, and the installation script are still in development and we can provide no guarantees on stability or complete functionality. [You should expect bugs](MailCleaner/MailCleaner-Next/wiki/Alpha-Testing#what-to-expect-from-the-alpha). We appreciate anyone who opts to help us test the new release and welcome all bug reports as [Issues](/MailCleaner/MailCleaner-Next/issues) in our GitHub repository.
+Be aware that this version of MailCleaner, and the installation script are still in development and we can provide no guarantees on stability or complete functionality. [You should expect bugs](/MailCleaner/MailCleaner-Next/wiki/Alpha-Testing#what-to-expect-from-the-alpha). We appreciate anyone who opts to help us test the new release and welcome all bug reports as [Issues](/MailCleaner/MailCleaner-Next/issues) in our GitHub repository.
 
 Please check to see if there is an existing issue related to your problem and feel free to comment on that thread before opening a duplicate.
 
