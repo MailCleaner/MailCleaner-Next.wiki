@@ -10,10 +10,10 @@ To use this installation method, you will first need an existing Debian Bookworm
 
 We recommend at least 8GB of RAM and 2 CPU cores.
 
-## Install Git
+## Install packages
 
 ```
-apt-get update ; apt install git -y
+apt-get update; apt-get install git gpg -y
 ```
 
 All other dependencies will be installed in the next step.
