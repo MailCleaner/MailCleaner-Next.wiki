@@ -1,6 +1,6 @@
 # WARNING:
 
-Migration procedure is not fully tested and documented. If you are going to [Alpha test](/MailCleaner/MailCleaner-Next/wiki/Contributing-Guide) MailCleaner-Next, we would ask you to work from a new installation, without migrating your configuration, until this procedure is verified.
+As noted elsewhere, MailCleaner-Next is still too early in developement to use in production. Migration procedure is also not fully tested and documented. If you are going to [Alpha test](/MailCleaner/MailCleaner-Next/wiki/Contributing-Guide) MailCleaner-Next, we would ask you to work from a new installation, without migrating your configuration, until this procedure is verified.
 
 # Upgrading from MailCleaner (Jessie)
 
