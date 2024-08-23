@@ -12,44 +12,50 @@ In order to have the best roll-out possible for new appliances, we are seeking A
 
 The [current release](https://github.com/MailCleaner/MailCleaner) is based on Debian Jessie, which is now EOL. By upgrading, you will gain access to new, supported packages as well as the following benefitial changes (checks indicate completed changes):
 
-* [ ] Upgrades to core package versions:
+* [x] Upgrades to core package versions:
   * [x] Apache2 => 2.4.57
-  * [ ] Exim => 4.96 (recompiled Debian package with extra features)
+  * [x] Exim => 4.98 (recompiled Debian package with extra features)
   * [x] PHP => 8.2 
   * [x] Perl => 5.36
-  * [ ] MariaDB (replaces MySQL) => 10.11.3
+  * [x] MariaDB (replaces MySQL) => 10.11.3
   * [x] SpamAssassin (spamd) => 4.0.0
-  * [ ] ClamAV => 1.0.1
-  * [ ] Fail2Ban => v1.0.2
-  * [ ] Many others from upstream Debian Bookworm repositories
+  * [x] ClamAV => 1.0.3
+  * [x] Fail2Ban => v1.0.2
+  * [x] Many others from upstream Debian Bookworm repositories
 * [x] Adoption of mostly upstream Debian versions of packages to provide easier upgrades and better security guarantees going forward.
-* [ ] Adoption of `systemd` for service management
-* [ ] Changing to distinct user account for each service to better isolate permissions and limit threat of vulnerabilities
+* [ ] Adoption of `systemd` for service management (mostly complete). Will provide faster startup times and better reactivity to service failures.
+* [x] Changing to distinct user account for each service to isolate permissions and limit damage in the event of an exploit.
 * [x] Migration from `openssl` to `gnutls` inside `exim` for better cipher compatibility and additional features (eg. DANE)
 * [ ] Migration from `iptables` to `nftables` (with `ufw` front-end) for improved firewall usability and performance
 * [x] Complete overhaul of WebUI libraries for new PHP version and Zend framework
 * [x] Lightly updated WebUI template with backwards-compatibility for custom templates.
+* [x] Simplified first-start installation/configuration script.
+* [ ] Improved back-end image building tools for continuous development. Will allow for faster initialization of new machines. Will potentially allow for additional image formats and installation methods (TBD).
 
-Other upgrades, changes and features targetted for the official release later in the year:
+Other upgrades which will be rolled out down the road to the Next release only:
 
-* [ ] New VM images, including OVA, QCOW2, VHDX, AMI, and Azure VHD.
-* [ ] Simplified first-start installation script.
 * [ ] (Optional) New OCR module using TessoractOCR
 * [ ] (Enterprise) Enhancements to ESET Anti-Virus integration
 * [ ] (Enterprise) New MachineLearning module
 
 ## How to Upgrade
 
-First, you will need to [install a new appliance](/MailCleaner/MailCleaner-Next/wiki/Installation-Guide). This will be referred to as `new-server` below.
+Upon the official release, there will be a simplified, (semi-)automated migration process. Until then, you will need to run the steps below manually. Even when the official release is complete [installing a new appliance](/MailCleaner/MailCleaner-Next/wiki/Installation-Guide) will always be necesasry. There will be no in-place upgrades of an existing appliance. The new machine will be referred to as `new-server` below.
 
 Ensure that your existing appliance is up-to-date by checking that `/root/Updater4MC/updater4mc.sh` completes without errors. This will be referred to as `old-server` below.
 
 We are working on a single-command migration script to ingest and upgrade your existing data, but for now it is a manual process:
 
-* Stop MailCleaner on old_server and new_server
+* Stop MailCleaner on old_server:
 
 ```shell
 /etc/init.d/mailcleaner stop
+```
+
+* and new_server:
+
+```shell
+systemctl stop mailcleaner
 ```
 
 * Copy to the database and all quarantines from old_server to new_server:
@@ -67,7 +73,7 @@ rsync -av --delete /etc/mailcleaner.conf root@new_server:/etc/mailcleaner.conf
 * Copy your network configuration
 
 ```shell
-rsync -av --delete /etc/mailcleaner.conf root@new_server:/etc/mailcleaner.conf
+rsync -av --delete /etc/network root@new_server:/etc/network
 ```
 
 * Take old_server offline
@@ -75,13 +81,13 @@ rsync -av --delete /etc/mailcleaner.conf root@new_server:/etc/mailcleaner.conf
 * Restart networking on new_server
 
 ```shell
-/etc/init.d/networking restart
+systemctl restart networking
 ```
 
 * Now restart MailCleaner on new_server. Beware of IP address and network configuration.
 
 ```shell
-/etc/init.d/mailcleaner start
+systemctl start mailcleaner
 ```
 
 * Repair and resync databases:
