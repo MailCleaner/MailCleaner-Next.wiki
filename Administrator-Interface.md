@@ -404,7 +404,7 @@ This is the method that should be used for Address Verification. The options are
 
 * smtp
 
-This option just uses an initial SMTP connection to the delivery server where it is expected that this server will provide a rejection code after the `RCPT TO` command. Note that some servers, especially Microsoft's Exchange or Office 365 platforms, will not rejected invalid recipients after this command is given. See our [Microsoft Exchange](Broken Link) or [Office 365](Broken Link) wikis for more information.
+This option just uses an initial SMTP connection to the delivery server where it is expected that this server will provide a rejection code after the `RCPT TO` command. Note that some servers, especially Microsoft's Exchange or Office 365 platforms, will not rejected invalid recipients after this command is given. See our [Microsoft Exchange](https://broken.Link) or [Office 365](https://broken.link) wikis for more information.
 
 With this option selected, there will be an additional 'Use alternate server' option. If you define an IP or hostname here, the behavior described above will be the same, but this server will be used instead of the one defined in the Delivery settings.
 
@@ -436,7 +436,7 @@ With this option, no verification will be done. All addresses will be assumed to
 
 ### Preferences
 
-These preferences define the default settings for users of the domain. Most can be overridden by the user in the [User Interface](Broken Link) or by the admin in Management Users. See the latter section below for more details on how user settings are managed.
+These preferences define the default settings for users of the domain. Most can be overridden by the user in the [User Interface](https://broken.link) or by the admin in Management Users. See the latter section below for more details on how user settings are managed.
 
 #### Language
 
@@ -454,7 +454,7 @@ This option allows you to define how often summary reports are sent to users of 
 
 #### Summary type
 
-This option allows you to decide the formatting of the summary emails. Note that you can create a custom set of templates for each type as described in the [Templating Guide](Broken Link), and as enabled in the Templates section of the Domains wizard.
+This option allows you to decide the formatting of the summary emails. Note that you can create a custom set of templates for each type as described in the [Templating Guide](https://broken.link), and as enabled in the Templates section of the Domains wizard.
 
 * html
 
@@ -542,7 +542,7 @@ Authenticates using the LDAP protocol, including to Active Directory. Note that 
 
 This option will query the LDAP server with a defined user to verify that the specified username actually exists, as well as to get information about that users email aliases and proper account mapping. The username and password provided by the user are then tested before allowing the login.
 
-This option requires most of the same settings defined in the [Address Verification](Broken Link) section, or in the IMAP section above, except:
+This option requires most of the same settings defined in the [Address Verification](https://broken.link) section, or in the IMAP section above, except:
 
 User attribute - This is the attribute which should be used to search for the content of the username which was submitted. For Active Directory this is usually 'sAMAccountName' and for generic LDAP this is usually 'user'. Whichever directory entry contains this attribute matching the user input will be used to correlate to all 'proxyAddresses' to establish aliases.
 
@@ -580,15 +580,15 @@ This setting will treat messages that are detected to be a newsletter, but not d
 
 #### Enable whitelists
 
-This setting is required to be enabled in order for any whitelist at any level to be enforced for this domain. When enabled, it will open a new section on this page where whitelists can be set up domain-wide. See our [Sender Rules](Broken Link) document for more information on whitelists.
+This setting is required to be enabled in order for any whitelist at any level to be enforced for this domain. When enabled, it will open a new section on this page where whitelists can be set up domain-wide. See our [Sender Rules](https://broken.link) document for more information on whitelists.
 
 #### Enable warnlists
 
-This setting is required to be enabled in order for any blacklist at any level to be enforced for this domain. When enabled, it will open a new section on this page where warnlists can be set up domain-wide. See our [Sender Rules](Broken Link) document for more information on warnlists.
+This setting is required to be enabled in order for any blacklist at any level to be enforced for this domain. When enabled, it will open a new section on this page where warnlists can be set up domain-wide. See our [Sender Rules](https://broken.link) document for more information on warnlists.
 
 #### Enable blacklists
 
-This setting is required to be enabled in order for any blacklist at any level to be enforced for this domain. When enabled, it will open a new section on this page where blacklists can be set up domain-wide. See our [Sender Rules](Broken Link) document for more information on blacklists.
+This setting is required to be enabled in order for any blacklist at any level to be enforced for this domain. When enabled, it will open a new section on this page where blacklists can be set up domain-wide. See our [Sender Rules](https://broken.link) document for more information on blacklists.
 
 #### Warn admin on white/warn list hit
 
@@ -596,7 +596,7 @@ When this setting is enabled, the address used for the Configuration->General se
  
 #### Newslists
 
-Newslists are always enabled and so there is always a section on this page where newslists can be set up domain-wide. See our [Sender Rules](Broken Link) document for more information on newslists.
+Newslists are always enabled and so there is always a section on this page where newslists can be set up domain-wide. See our [Sender Rules](https://broken.link) document for more information on newslists.
 
 ### Advanced features
 
@@ -628,7 +628,7 @@ These rules are reloaded when the SpamAssassin daemon (spamd) restarts.
 
 ### Outgoing relay
 
-These settings are provide one of the two ways of enabling outbound relaying (the other being Configuration->SMTP->Connection control->Allow external relaying from these hosts). See more about this is our the [Outgoing Mail](Broken Link) article.
+These settings are provide one of the two ways of enabling outbound relaying (the other being Configuration->SMTP->Connection control->Allow external relaying from these hosts). See more about this is our the [Outgoing Mail](https://broken.link) article.
 
 These settings will also let you set up other validation measures and enable further relaying.
 
@@ -692,7 +692,7 @@ This alternative form of archiving simply appends a BCC address to every email. 
 
 ### Templates
 
-This lets you select which template files to use for users of this domain. See our [Templating Guide](Broken Link) for more information.
+This lets you select which template files to use for users of this domain. See our [Templating Guide](https://broken.link) for more information.
 
 #### Web user GUI
 
