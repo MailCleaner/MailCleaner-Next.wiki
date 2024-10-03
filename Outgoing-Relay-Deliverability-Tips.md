@@ -4,7 +4,7 @@ If you have [configured MailCleaner as an Outgoing Relay](https://github.com/Mai
 
 By default, MailCleaner ships with a self-signed certificate which is insecure by nature, not least because it is visible in our GitHub repository. It is provided because historically a lot of servers would reject mail that is not encrypted at all, so a bad certificate was better than none at all. Now, however, some hosting providers are either requiring a valid certificate, or even preferring no certificate over a self-signed or invalid one.
 
-See [the SSL certificate configuration instructions](https://github.com/MailCleaner/MailCleaner-Next/wiki/FAQ-#configuring-an-ssl-certificate).
+See [the SSL certificate configuration instructions](https://github.com/MailCleaner/MailCleaner-Next/wiki/FAQ-%E2%80%90-Administrators#configuring-an-ssl-certificate).
 
 There are many tools such as [this](https://www.checktls.com/TestReceiver) to confirm that your machine is correctly negotiating a TLS connection and that it has a valid certificate.
 
