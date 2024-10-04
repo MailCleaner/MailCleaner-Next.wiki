@@ -16,4 +16,4 @@
 * [Contributing](https://github.com/MailCleaner/MailCleaner-Next/wiki/Contributing-Guide)
 * [Alpha Testing](https://github.com/MailCleaner/MailCleaner-Next/wiki/Alpha-Testing)
 
-Expand `▶ Pages` above to browse and search additional topics, as well as for access to the Table of Contents for the article you are already reading.
+Expand `▶ Pages` above to view the Table of Contents for the article you are already reading, or to browse additional topics. You can also [search for keywords](https://github.com/search?q=repo%3AMailCleaner%2FMailCleaner-Next+SEARCH+TERM&type=wikis) in the Wiki.
