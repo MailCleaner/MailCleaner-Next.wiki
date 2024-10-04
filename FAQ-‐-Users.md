@@ -41,6 +41,25 @@ Email reported to spam@mailcleaner.net are processed daily by a human-assisted p
 
 Email reported to virus@mailcleaner.net are shared daily with our anti-virus partners so that they can generate new virus signatures.
 
+## Why do some of my emails arrive with `{?Spam}` in the subject (or similar)
+
+The MailCleaner user experience operates in 2 main ways depending on your user preference setting. If you have access to log in to MailCleaner you will find this preference from [`Configuration->Address settings->For each message detected as spam`](https://github.com/MailCleaner/MailCleaner-Next/wiki/User-Interface#Address-settings):
+
+* retain in quarantine (AKA Quarantine Mode)
+* deliver with subject keyword (AKA Tag Mode)
+
+If you see a pattern like `{?Spam}` in the subject, it is probably because you are running in Tag Mode. This tag is added so that you can still receive the message, instead of having to recover it from the [`Quarantine`](https://github.com/MailCleaner/MailCleaner-Next/wiki/User-Interface#Quarantine) or via a daily summary report, but you will be able to still treat it with caution.
+
+In most cases, you administrator can configure your mail server to automatically send messages with this tag into your Junk folder instead of your Inbox. If they have not done so, you can probably set up a filter in your mail reading application to do this instead.
+
+So, this tag indicates that we think the message is spam and you can make any of the normal adjustments if you think this is incorrect (eg. report false-positives, whitelist, etc.). Note that it may have actually been detected as a newsletter and you may be configured to treat newsletters as if they are spam (`For each message detected as newsletter` setting further on the same `Address Settings` page). If you don't consider newsletters to be spam, you can set them to be `deliver`ed, instead.
+
+Note that this tag can modified, so it may not be exactly `{?Spam}`.
+
+## Why do some of my emails arrive with `{?Content}` or `{?Virus} in the subject
+
+This tag will appear when an attachment has been stripped out of the email because it was detected to contain a virus or some other form of content that your administrator does not allow (eg. attachment types, specific HTML elements, etc.). You should find that it will contain a new attachment like `AttentionVirus.txt` which provides details on how to recover that attachment if you think it was a false-positive. You can also see the next section for more details.
+ 
 ## How do I release an item blocked in the Content Quarantine
 
 Only an administrator can release items from the Content Quarantine.
