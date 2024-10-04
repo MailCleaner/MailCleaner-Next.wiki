@@ -10,6 +10,28 @@ Please visit our Website or official GitHub page for the active version of MailC
 
 MailCleaner Next is currently in an open Alpha state. This requires an existing installation of Debian Bookworm (12) dedicated to be used by MailCleaner. You can follow the instructions in [the installation guide](/MailCleaner/MailCleaner-Next/wiki/Installation-Guide).
 
+### Try it first
+
+There is a MailCleaner demo server which also serves as the reference configuration. If you'd like to explore the [Administrator Interface](https://demo.mailcleaner.net/admin/) ([Guide](https://github.com/MailCleaner/MailCleaner-Next/wiki/Administrator-Interface)) or [User Interface](https://demo.mailcleaner.net/) ([Guide](https://github.com/MailCleaner/MailCleaner-Next/wiki/User-Interface)) before installing your own machine, you can log in with these credentials.
+
+Super Admin:
+username: admin
+password: CHEB57
+
+Domain Manager:
+username: manager-domain
+password: CHEB57
+
+Helpdesk Support:
+username: hotline-domainimap
+password: CHEB57
+
+Regular User:
+Username: john.doe@domain-local.tld
+Password: johnny
+
+Note: No modification can be made on the demo configuration and it does not see any real traffic.
+
 ## How to Contribute
 
 Except for Translations, contribution should be made to this repository in the form of Issues and Pull Requests. Before opening either, we would ask that you search for existing and closed issues to see if they have been resolved or marked WONTFIX.
