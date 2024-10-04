@@ -15,20 +15,20 @@ MailCleaner Next is currently in an open Alpha state. This requires an existing 
 There is a MailCleaner demo server which also serves as the reference configuration. If you'd like to explore the [Administrator Interface](https://demo.mailcleaner.net/admin/) ([Guide](https://github.com/MailCleaner/MailCleaner-Next/wiki/Administrator-Interface)) or [User Interface](https://demo.mailcleaner.net/) ([Guide](https://github.com/MailCleaner/MailCleaner-Next/wiki/User-Interface)) before installing your own machine, you can log in with these credentials.
 
 Super Admin:
-username: admin
-password: CHEB57
+* username: admin
+* password: CHEB57
 
 Domain Manager:
-username: manager-domain
-password: CHEB57
+* username: manager-domain
+* password: CHEB57
 
 Helpdesk Support:
-username: hotline-domainimap
-password: CHEB57
+* username: hotline-domainimap
+* password: CHEB57
 
 Regular User:
-Username: john.doe@domain-local.tld
-Password: johnny
+* Username: john.doe@domain-local.tld
+* Password: johnny
 
 Note: No modification can be made on the demo configuration and it does not see any real traffic.
 
