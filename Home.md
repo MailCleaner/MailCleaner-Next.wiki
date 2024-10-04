@@ -36,6 +36,8 @@ Note: No modification can be made on the demo configuration and it does not see 
 
 Except for Translations, contribution should be made to this repository in the form of Issues and Pull Requests. Before opening either, we would ask that you search for existing and closed issues to see if they have been resolved or marked WONTFIX.
 
+Also note that we would happily accept contributions to this Wiki.
+
 For more contribution information [see the contributing guide](/MailCleaner/MailCleaner-Next/wiki/Contributing-Guide).
 
 ## Other Resources
