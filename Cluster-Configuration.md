@@ -31,3 +31,29 @@ You can now reach the admin interface of any host. The slave nodes will try to r
 The user interface will only be available on the master also.
 
 In order to balance your incoming mail on all nodes you can either add one MX record for each node, or set up one MX record with all nodes behind a load-balanced A record.
+
+## Removing a node from the cluster
+
+### Preparation
+
+You should first ensure that the node is removed from your domain's MX record. You will want to wait for at least your TTL duration to ensure that the node stops receiving mail. If you were to take the machine offline before this, most mail will attempt to send via a different MX host, but some may get unlucky and connect only to the disabled node for the period of their (short) queue time.
+
+### Warnings about data
+
+All MailCleaner nodes store their own data locally. Spam and Content quarantine items are located on each nodes.
+
+If you remove the node, you won't be able to easily release these items, because the web interface (on the master node) now no longer queries the removed machine and does not know where to locate it when provide with the Host ID that no longer exists.
+
+A best practice would be to remove the node from MX record and wait until the quarantines have all expired, or for a reasonable period such as a month. 
+
+### Remove the node from the cluster
+
+To remove a mode from the cluster you have to run `/usr/mailcleaner/scripts/configuration/slaves.pl` on the master.
+
+If you are uncertain of the Host ID that you would like to remove, select `2)` and note the ID
+
+Select `3)` and enter the slave ID.
+
+Select `q` to quit and apply changes to MailCleaner Firewall.
+
+At this point, you can log in to the web admin interface and go to [`Monitoring->Status`](https://github.com/MailCleaner/MailCleaner-Next/wiki/Administrator-Interface#Status) to confirm that the node is not in the cluster anymore.
