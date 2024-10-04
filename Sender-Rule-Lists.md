@@ -155,3 +155,9 @@ It requires that the arguments be an exact sender address, then an exact recipie
 ```
 
 It will return all rules that were found, including more general sender and recipient rules like ones that apply to `@mydomain.com` as a whole.
+
+## Warning: Too many rules
+
+If a user or admin goes overboard with creating too many rule, it can cause the webpage to fail to load. This happens when the `max_input_vars` value is exceeded in the PHP configuration. This is a limit on the number of configurable page elements which grows every time that a new entry is added. If you reach the point where this is happening, we would strongly encourage you to remove most of these rules and make other adjustments. No recipient should have thousands of senders who they cannot afford to miss mail from, or thousands of senders who couldn't likewise have spams caught by other means.
+
+If, for some reason, this is a supported use-case on your appliance, you can increase the `max_input_vars` value in `/var/home/jpm/coding/MailCleaner/MailCleaner/etc/apache/php.ini`. The default is `3000` which should be more than enough for anyone.
