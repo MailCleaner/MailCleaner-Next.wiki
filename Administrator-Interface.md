@@ -454,7 +454,7 @@ This option allows you to define how often summary reports are sent to users of 
 
 #### Summary type
 
-This option allows you to decide the formatting of the summary emails. Note that you can create a custom set of templates for each type as described in the [Templating Guide](https://broken.link), and as enabled in the Templates section of the Domains wizard.
+This option allows you to decide the formatting of the summary emails. Note that you can create a custom set of templates for each type as described in the [Templating Guide](https://github.com/MailCleaner/MailCleaner-Next/wiki/Web-UI-Templates---Theming), and as enabled in the Templates section of the Domains wizard.
 
 * html
 
@@ -692,7 +692,7 @@ This alternative form of archiving simply appends a BCC address to every email. 
 
 ### Templates
 
-This lets you select which template files to use for users of this domain. See our [Templating Guide](https://broken.link) for more information.
+This lets you select which template files to use for users of this domain. See our [Templating Guide](https://github.com/MailCleaner/MailCleaner-Next/wiki/Web-UI-Templates---Theming) for more information.
 
 #### Web user GUI
 
