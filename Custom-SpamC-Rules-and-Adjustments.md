@@ -217,6 +217,12 @@ Or you can simulate the real MailCleaner scan by testing against all the rules
 /usr/local/bin/spamassassin --siteconfigpath=/usr/mailcleaner/share/spamassassin/ -t -d < email.eml
 ```
 
+## LOTS_OF_MONEY rules
+
+There are several rules associated with the main rule `LOTS_OF_MONEY`. It is generally considered to be pretty suspicious for users to receive emails quoting specific high value money figures, so these are generally very good rules to have. However, you may have one or more people in the company who regularly deal with invoices or other emails which end up getting hit by these rules. Because of this, there is a built-in (but hidden) feature to address this.
+
+On each node of a cluster, add the recipient addresses or domains for the users who are encountering this problem into this file: `/usr/mailcleaner/share/spamassassin/mails_without_LOM`. This will cause 2.0 points to be removed any time one of these rules hits for one of those recipients. This is a little simpler than having to create your own custom rules or overrides. 
+
 ## Applying the new rules
 
 If you have a cluster, make sure that you synchronize your custom file between all machines.
