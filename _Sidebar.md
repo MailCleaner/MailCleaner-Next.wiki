@@ -3,7 +3,7 @@
 * [Installation](https://github.com/MailCleaner/MailCleaner-Next/wiki/Installation-Guide)
 * [Clustering](https://github.com/MailCleaner/MailCleaner-Next/wiki/Cluster-Configuration)
 * [Upgrading](https://github.com/MailCleaner/MailCleaner-Next/wiki/Upgrading-Guide)
-* [FAQ](https://github.com/MailCleaner/MailCleaner-Next/wiki/FAQ-%E2%80%90-Administratorss)
+* [FAQ](https://github.com/MailCleaner/MailCleaner-Next/wiki/FAQ-%E2%80%90-Administrators)
 
 # User Shortcuts
 
