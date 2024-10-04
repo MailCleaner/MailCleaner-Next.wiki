@@ -22,8 +22,16 @@ We are now welcoming Alpha testers to [install MailCleaner](/MailCleaner/MailCle
 
 There are a series of open Issues for the [Alpha Milestone](/MailCleaner/MailCleaner-Next/milestone/1) which track progress until the [Beta Milestone](/MailCleaner/MailCleaner-Next/milestone/2). We encourage our Community Edition users to wait for the Beta version before attempting to use this project in a production environment. The Alpha version is meant for testing with non-essential domains/sub-domains since we are providing no guarantees for deliverability or quality Spam filtering. We will not support this version for Enterprise Edition until all Beta Milestone goals are completed and the project can be marked as Stable. 
 
+### Wiki Documentation
+
+The [Wiki](https://github.com/MailCleaner/MailCleaner-Next/wiki/) for this repository could always use more work. It some guides are known to contain broken links (some even link to `https://broken.link` as a placeholder). Some pages contain `[TODO]: <> (comments)` with recommended enhancements already in place. Many could use screenshots to enhance their usability. The FAQs don't have enough Qs. Finally, all new topics on different production environments or use-cases are welcome!
+
 ### Translations 
 
 If you want to contribute to a translation of MailCleaner, you can do so with [Weblate](https://www.mailcleaner.org/translations/).
 
-**PULL REQUESTS TRANSLATING THE INTERFACE WILL NOT BE ACCEPTED**
+**PULL REQUESTS TRANSLATING THE INTERFACE IN THIS REPO WILL NOT BE ACCEPTED. YOU MUST USE WEBLATE**
+
+### New features and bug fixes
+
+Feel free to review the [Issues](https://github.com/MailCleaner/MailCleaner-Next/Issues) and see if there is a feature or bug fix that you would like to work on. Please express your intention to do so within the issue before doing any work to make sure that our team has a chance to confirm that the feature is desired or the fix is needed and so that you don't end up duplicating effort. Feel free to suggest your own features and fixes if they have not already been discussed and ruled out.
