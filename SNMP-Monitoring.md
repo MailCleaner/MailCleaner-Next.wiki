@@ -27,7 +27,6 @@ SNMP v1 and v2c are supported.
 ## Paessler MIB Importer
 
 Note that if you are using **Paessler MIB importer** for importing the MIB, notes that the importer adds a trailing ".0" to every OID in the file. Removing all of them with a text editor will resolve the case.
-* here is a basic shell script written by the community :  https://support.mailcleaner.net/boards/3/topics/58-snmp-shell-script
 
 ## Nagios
 
