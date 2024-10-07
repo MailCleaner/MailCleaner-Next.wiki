@@ -46,7 +46,7 @@ For best performance, it should be first in the evaluation order to prevent spen
 
 ## NiceBayes
 
-This module performs Bayesian statistical analysis on emails based on training data from numerous user reports of both confirm spam and non-spam messages.
+This module ([`Configuration->Anti-spam->NiceBayes`](https://github.com/MailCleaner/MailCleaner-Next/wiki/Administrator-Interface#NiceBayes)) performs Bayesian statistical analysis on emails based on training data from numerous user reports of both confirm spam and non-spam messages.
 
 Example header: `X-NiceBayes: is not spam (18.72%) position : 6, not decisive`
 
@@ -66,13 +66,13 @@ See our guide on [reporting false-positives and false-negatives](https://github.
 
 ## ClamSpam Module
 
-The ClamSpam module runs a second ClamAV daemon with specific signatures designed to identify spam instead of viruses. 
+The ClamSpam module ([`Configuration->Anti-spam->ClamSpam`](https://github.com/MailCleaner/MailCleaner-Next/wiki/Administrator-Interface#ClamSpam)) runs a second ClamAV daemon with specific signatures designed to identify spam instead of viruses. 
 
 Example header: `X-ClamSpam: is spam (ScamNailer.Phish.info_AT_noreply.org.UNOFFICIAL), position 7, decisive`
 
 ## PreRBLs
 
-The PreRBLs module performs DNS lookups for listings of the IP (and perhaps hostname) of the sending SMTP server to any configured RBL server. It will flag the message as spam if a listing is found, because this indicates that the sending machine has a poor reputation (ie. it is know to be a common source of spam).
+The PreRBLs module ([`Configuration->Anti-spam->PreRBLs`](https://github.com/MailCleaner/MailCleaner-Next/wiki/Administrator-Interface#PreRBLs)) performs DNS lookups for listings of the IP (and perhaps hostname) of the sending SMTP server to any configured RBL server. It will flag the message as spam if a listing is found, because this indicates that the sending machine has a poor reputation (ie. it is know to be a common source of spam).
 
 Example header: `X-PreRBLs: is spam (MCIPRBL) position : 8, spam decisive`
 
@@ -80,7 +80,7 @@ See the [RBLs Wiki](https://github.com/MailCleaner/MailCleaner-Next/wiki/RBLs) f
 
 ## UriRBLs
 
-Similar to PreRBLs, except that the UriRBLs module performs DNS lookups for content within the email, including URLs, sender addresses, domains, bitcoin addresses, message hashes, etc. It will flag the message as spam if a listing is found, because this indicates that the content has been found in other emails that were reported to be spam.
+Similar to PreRBLs, except that the UriRBLs module ([`Configuration->Anti-spam->UriRBLs`](https://github.com/MailCleaner/MailCleaner-Next/wiki/Administrator-Interface#UriRBLs)) performs DNS lookups for content within the email, including URLs, sender addresses, domains, bitcoin addresses, message hashes, etc. It will flag the message as spam if a listing is found, because this indicates that the content has been found in other emails that were reported to be spam.
 
 Example header: `X-UriRBLs: is spam (MCURIBL), position : 9, spam decisive`
 
@@ -88,7 +88,7 @@ See the [RBLs Wiki](https://github.com/MailCleaner/MailCleaner-Next/wiki/RBLs) f
 
 ## SpamC
 
-SpamC is the daemonized instantiation of [SpamAssassin](https://spamassassin.apache.org/), a heuristic based anti-spam tool. It allows for searching the header and body of emails for complicated patterns and combinations of patterns and to apply scores for each. MailCleaner is configured to treat a cumulative SpamC score of 5 or more to be spam.
+SpamC is the daemonized instantiation of [SpamAssassin](https://spamassassin.apache.org/), a heuristic based anti-spam tool. This module ([`Configuration->Anti-spam->SpamC`](https://github.com/MailCleaner/MailCleaner-Next/wiki/Administrator-Interface#SpamC)) allows for searching the header and body of emails for complicated patterns and combinations of patterns and to apply scores for each. MailCleaner is configured to treat a cumulative SpamC score of 5 or more to be spam.
 
 Example header: `X-Spamc: is spam (6.0/5.0) position : 6, spam decisive`
 
@@ -100,7 +100,7 @@ Because of this, SpamC perhaps the most fickle module, except perhaps the NiceBa
 
 ## Newsletter Module (Newsl)
 
-The Newsletter module is a hidden second instance of the SpamC module which is always run and which has a separate decision process at the end. It runs with a [`different set of rules than SpamC`](https://github.com/MailCleaner/MailCleaner-Next/wiki/Custom-SpamC-Rules-and-Adjustments) which are dedicated to recognize newsletters instead of spam.
+The Newsletter module is a hidden second instance of the SpamC module which is always run and which has a separate decision process at the end. This module runs with a [`different set of rules than SpamC`](https://github.com/MailCleaner/MailCleaner-Next/wiki/Custom-SpamC-Rules-and-Adjustments) which are dedicated to recognize newsletters instead of spam.
 
 Example header: `Newsl (score=5.0, required=5.0, MC_NEWS_NIPRBL=5)`
 
