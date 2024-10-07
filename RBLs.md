@@ -16,7 +16,7 @@ You will need to restart the Incoming MTA (Exim Stage 1), when changes are made 
 
 ### Guarantee Quarantining of mail listed by an RBL (PreRBL and UriRBL modules)
 
-There are two modules in [`Configuration->Anti-spam`](https://github.com/MailCleaner/MailCleaner-Next/wiki/Administrator-Interface#Anti-spam], the [PreRBLs module](https://github.com/MailCleaner/MailCleaner-Next/wiki/Filtering-Modules#PreRBLs) and [UriRBLs module](https://github.com/MailCleaner/MailCleaner-Next/wiki/Filtering-Modules#UriRBLs). The difference between these is described below.
+There are two modules in [`Configuration->Anti-spam`](https://github.com/MailCleaner/MailCleaner-Next/wiki/Administrator-Interface#Anti-spam), the [PreRBLs module](https://github.com/MailCleaner/MailCleaner-Next/wiki/Filtering-Modules#PreRBLs) and [UriRBLs module](https://github.com/MailCleaner/MailCleaner-Next/wiki/Filtering-Modules#UriRBLs). The difference between these is described below.
 
 If a listing is found for an RBL in either of these modules, it will flag the message as spam so that it will definitely get quarantined (or tagged), except in the case of a sender whitelist.
 
