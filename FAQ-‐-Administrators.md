@@ -1,5 +1,67 @@
 See [General Administration and Maintenance Issues](https://github.com/MailCleaner/MailCleaner-Next/wiki/General-Administration-and-Maintenance-Issues) for periodic issues that might arise which require a system administrator to correct problems from the command line.
 
+## Making use of `Management->Tracing` to search logs
+
+If you need to find what happened to any messaging transiting MailCleaner, the first place to look is the results of a [`Management->Tracing`](https://github.com/MailCleaner/MailCleaner-Next/wiki/Administrator-Interface#Tracing) search.
+
+You will need to define at least the domain of a local user (recipient for inbound mail or sender for outbound mail) and can optionally provide their full address, an external address (the sender or recipient) and some other detail that might be logged by the Incoming MTA (eg. subject or hostname). This is needed in order to greatly speed up search results. If it is ever too restrictive (eg. you need to find all connections from a specific IP, regardless of the local address), you will need to search the logs (`/var/mailcleaner/log`) directly using `grep`. [See below](#Searching-text-logs). 
+
+If searched correctly, your desired email(s) should be listed. If it is not, it is possible that the message you were expecting has not arrived yet, it may have been rejected before the recipient was know (eg. if the IP was blacklisted), or you may have the incorrect search terms.
+
+Once you find your desired item, you can expand the details of the mails by clicking the Magnifying glass icon to the left of the listing. Each section of the filtering process should be labelled, so for example, if the trace is pretty short and only includes the Incoming MTA section, it is likely that it was either blocked at the SMTP stage, or it is still waiting to be filtered. The content of the logs should indicate this and if it was not rejected, you should find the item in the Filtering Queue.
+
+If there are more logs, pay special attention to the contents of the Filtering Engine, which should indicate if it was found to be spam and why, as well as the action that is to be taken. Even if it is spam, it may say 'Want deliver' which indicates that it was whitelisted, or the recipient is in tag mode. In this case, you should see that there is an Outgoing MTA log.
+
+If the message is not still queue, the Tracing table should summarize the results by indicating the status.
+
+Perhaps the most common issue we hear of is that a message is marked as being delivered, but it was never received by the user. This is almost always because of additional filtering by the back-end mail server. The last couple of lines (Outgoing MTA) should show the response when forwarding the message to that server, and normally there will be an 'Accepted' message, including an internal ID that can be used to track it down further. If your mail server went on to reject the message after we determined it not to be spam, it in unrecoverable, but the sender should have received a bounce message from us.
+
+## Common false-positives at the SMTP stage
+
+### Invalid SPF
+
+If the sender has an outdated or incomplete SPF record, and you are enforcing [`Configuration->SMTP->SMTP checks->Reject wrong SPF (fail result)`](https://github.com/MailCleaner/MailCleaner-Next/wiki/Administrator-Interface#SMTP-checks), this will result in domain with a `-all` designation having their emails blocked. Even without this setting enabled, if they also have DMARC with a 'reject' policy, and if you are using [`Configuration->SMTP->SMTP checks->Honor DMARC reject policy`](https://github.com/MailCleaner/MailCleaner-Next/wiki/Administrator-Interface#SMTP-checks) then it will also be rejected.
+
+The proper solution to this issue is for the sender to update their SPF record. However, if this is not practical, you can ignore bad SPF results for specific sending hosts from [`Configuration->SMTP->SMTP checks->Don't check these hosts for SPF or DMARC`](https://github.com/MailCleaner/MailCleaner-Next/wiki/Administrator-Interface#SMTP-checks).
+
+### Could not complete sender verify
+
+You will see this message in the Incoming MTA logs, like:
+
+```
+Incoming MTA stage: 2019-07-09 17:07:46 H=(hostname.domain.tld) [xxx.xxx.xxx.xxx] F=email@sending-domain.tld temporarily rejected RCPT email@receiving-domain.tld: Could not complete sender verify"
+```
+
+MailCleaner attempts to validate the sending email address before accepting the email. We do this by verifying if the sending domain has correctly set his MX field. You can disable this behaviour from [`Configuration->SMTP->SMTP checks->Verify sender domain`](https://github.com/MailCleaner/MailCleaner-Next/wiki/Administrator-Interface#SMTP-checks), but it is recommended that you leave it intact and instead contact the sender to have them set up proper MX records for the sending domain, or change the sender address to one with MX records.
+
+The exact test is described [here](http://www.exim.org/exim-html-3.20/doc/html/spec_45.html#SEC804).
+
+### Mail was stopped because of a RBL
+
+RBL can be used in several places in MailCleaner so if you are having too many problems with a specific IP/hostname/URL or other content being blocked by a specific RBL source, it may be worth considering disabling that source at the SMTP level and instead enable it at the PreRBL, UriRBL or SpamC level [as described here](https://github.com/MailCleaner/MailCleaner-Next/wiki/RBLs#rbl-activation-at-different-stages).
+
+You can also exempt specific sources from being evaluated by RBLs.
+
+## Common false-positives in Newsletter module
+
+### A newsletter was quarantined despite the domain being configured in "Allow Newsletters by default" mode, or despite being in the Newslist
+
+First, check that the message was not also detected as spam. It is possible that we are ignoring the newsletter classification, but blocking it for being a spam.
+
+In the case that the default setting is "Allow Newsletters by default", check that the recipient still has this set for themselves. They may have overriden this default behavior from [`Configuration->Address settings->For each message detected as newsletter`](https://github.com/MailCleaner/MailCleaner-Next/wiki/User-Interface#Adress-settings).
+
+You can see this setting by accessing the [User Interface](https://github.com/MailCleaner/MailCleaner-Next/wiki/User-Interface) as that user by going to [`Management->Users->[search by user]->Actions`](https://github.com/MailCleaner/MailCleaner-Next/wiki/Administrator-Interface#Actions), then choose Open user's interface.
+
+
+
+ - your message was stopped because of UriRBL : this is the most efficient tool versus phishing we have, please ask us to investigate if it is legitimate that the URI that was stopped is listed. If the URL is not harmful anymore, we unlist it.
+
+## Common false-positives in Anti-spam modules
+
+### The message was stopped by SpamC
+
+You may wish to make adjustments to the SpamC scores or create your own [as described here](https://github.com/MailCleaner/MailCleaner-Next/wiki/Custom-SpamC-Rules-and-Adjustments).
+
 ## Making filter adjustments for False-Positives and False-Negatives
 
 For False-Positives and False-Negatives for normal spam and phishing emails, see [this section in the User's FAQ](https://github.com/MailCleaner/MailCleaner-Next/wiki/FAQ-%E2%80%90-Users#how-to-report-an-incorrectly-classified-mail-false-positive-or-false-negative).
