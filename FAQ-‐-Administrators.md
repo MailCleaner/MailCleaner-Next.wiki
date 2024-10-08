@@ -1,3 +1,5 @@
+See [General Administration and Maintenance Issues](https://github.com/MailCleaner/MailCleaner-Next/wiki/General-Administration-and-Maintenance-Issues) for periodic issues that might arise which require a system administrator to correct problems from the command line.
+
 ## Making filter adjustments for False-Positives and False-Negatives
 
 For False-Positives and False-Negatives for normal spam and phishing emails, see [this section in the User's FAQ](https://github.com/MailCleaner/MailCleaner-Next/wiki/FAQ-%E2%80%90-Users#how-to-report-an-incorrectly-classified-mail-false-positive-or-false-negative).
