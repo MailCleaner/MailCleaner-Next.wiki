@@ -1,3 +1,5 @@
+For a description of many of the most commonly hit built-in rules, [see this Wiki](https://github.com/MailCleaner/MailCleaner-Next/wiki/Common-SpamC-Rules).
+
 ## Adjust the score for an existing rule
 
 We strongly suggest that you take a statistical approach to adjusting SpamC scores. Lowering the score of a SpamC rule may seem a good idea if it was a major contributor to a false-positive but it may be unwise to do so before knowing how often it is also contributing to successfully catching true-positives. If you lower the score, you may find that you now have a new false-negative problem.
