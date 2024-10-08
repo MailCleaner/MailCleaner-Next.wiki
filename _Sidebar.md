@@ -15,6 +15,7 @@
 # Developer Shortcuts
 
 * [Contributing](https://github.com/MailCleaner/MailCleaner-Next/wiki/Contributing-Guide)
+* [API Documentation](https://github.com/MailCleaner/MailCleaner-Next/wiki/API)
 * [Alpha Testing](https://github.com/MailCleaner/MailCleaner-Next/wiki/Alpha-Testing)
 
 Expand `▶ Pages` above to view the Table of Contents for the article you are already reading, or to browse additional topics. You can also [search for keywords](https://github.com/search?q=repo%3AMailCleaner%2FMailCleaner-Next+SEARCH+TERM&type=wikis) in the Wiki.
