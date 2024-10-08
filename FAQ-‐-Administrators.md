@@ -1,3 +1,48 @@
+## Making filter adjustments for False-Positives and False-Negatives
+
+For False-Positives and False-Negatives for normal spam and phishing emails, see [this section in the User's FAQ](https://github.com/MailCleaner/MailCleaner-Next/wiki/FAQ-%E2%80%90-Users#how-to-report-an-incorrectly-classified-mail-false-positive-or-false-negative).
+
+### Virus False-Negative recommendations
+
+If you are experiencing issues with too many viruses or dangerous content making it through the filter, you may wish to check the various Content Protection filters:
+
+* [`Configuration->Content Protection->Global settings->disable content controls in archives`](https://github.com/MailCleaner/MailCleaner-Next/wiki/Administrator-Interface#Global-settings) - Should not be checked. If this is checked, MailCleaner will *NOT* look for viruses inside archives.
+* [`Configuration->Content Protection->Global settings->Content control maximum archive depth`](https://github.com/MailCleaner/MailCleaner-Next/wiki/Administrator-Interface#Global-settings) - Should be set to about 4. All archives nested more deeply than this value are blocked. Archives nested more deeply than 4 level are probably trying to avoid being scanned and can be assumed to be dangerous.
+
+Be sure to block attachment filenames that your user's do not have a legitimate need to receive from [`Configuration->Content Protection->Attachment name`](https://github.com/MailCleaner/MailCleaner-Next/wiki/Administrator-Interface#Attachment-name). We recommend, at a minimum:
+* `.bat$`
+* `.cmd$`
+* `.com$`
+* `.exe$`
+* `.hta$`
+* `.mhtml$`
+* `.pif$`
+* `.reg$`
+* `.scr$`
+* `.vb[es]$`
+* `.jse$`
+* `.ws[cfh]$`
+
+You can allow identify attachments by their Mime Type using [`Configuration->Content Protection->Attachment type`](https://github.com/MailCleaner/MailCleaner-Next/wiki/Administrator-Interface#Attachment-type). These will do a string search within the description of the file type description (the output of `file` in Linux), and we recommend blocking at least:
+
+* ELF
+* executable
+* Registry
+* script
+* self-extract
+
+If you don't currently have the ClamAV Unofficial Signatures enabled, you can do so by including this exact string in `/var/mailcleaner/spool/mailcleaner/clamav-unofficial-sigs`:
+
+```
+I have read the terms of use at: https://sanesecurity.com/usage/linux-scripts/
+```
+
+This will add a set of signatures that are more experimental. It should increase the catch rate, but will be more likely to cause false-positives.
+
+### Virus False-Positive recommendations
+
+See the info in the User's FAQ for normal false-positive reports. Note that for ClamAV, you can address false-positive reports [directly to them](https://docs.clamav.net/faq/faq-malware-fp-reports.html). However, ensure that the signature does not contain 'UNOFFICIAL' as these signatures do not come from ClamAV themselves. MailCleaner Enterprise Edition provides a wide variety of additional signatures from SecuriteInfo. Please open a ticket if you find a problematic signature with this in the name.
+
 ## How to release a message from the Content Quarantine
 
 Only an administrator can release items from the Content Quarantine.
