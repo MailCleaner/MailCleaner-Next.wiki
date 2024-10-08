@@ -1,0 +1,1 @@
+Download the [API Documentation](https://cdn.mailcleaner.net/downloads/documentations/en/mailcleaner-api.tar.gz), extract it, then open `index.html` with a web browser. 
