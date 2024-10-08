@@ -175,7 +175,7 @@ There is a tool `/usr/mailcleaner/tools/update_cert.sh` which can automate the d
 
 You can add this procedure to any automation tools that you might use, such as with a post installation hook for Let's Encrypt's Certbot.
 
-## Whitelisting 
+## Whitelisting a domain for Password Protected Archive detection
 
 When you set the feature [`Configuration->Content Protection->Message format controls->Password protected archives`](https://github.com/MailCleaner/MailCleaner-Next/wiki/Administrator-Interface#Message-format-controls), all password protected archive files (eg. `.zip` files) will be blocked as if they contain viruses.
 
@@ -186,5 +186,21 @@ To do so, please connect to your MailCleaner server (if you use MailCleaner in c
 To add `domain.tld` to the whitelist for this feature, use `/usr/bin/mailcleaner/manage_wh_passwd_archives.sh add domain.tld`.
 
 To remove `domain.tld` to the whitelist for this feature, use `/usr/mailcleaner/bin/manage_wh_passwd_archives.sh del domain.tld`
+
+For each server, you then need to restart the Filtering MTA (MailScanner). If you prefer to do it on command line of each machine with `/usr/mailcleaner/etc/init.d/mailscanner restart ms`.
+
+## Whitelisting a sender or domain for HTML Controls
+
+Similar to the previous section, you can exempt specific domains from being checked for the [`Configuration->Content Protection->HTML controls`](https://github.com/MailCleaner/MailCleaner-Next/wiki/Administrator-Interface#HTML-controls) checks that all other mail will be held to.
+
+To manage the whitelists for HTML controls use on the master node of your cluster, `/usr/mailcleaner/bin/manage_wh_html_controls.sh`.
+
+To add an address to the whitelist use `/usr/mailcleaner/bin/manage_wh_html_controls.sh add user@domain.tld`
+
+To add a domain to the whitelist use `/usr/mailcleaner/bin/manage_wh_html_controls.sh add domain.tld`
+
+To delete an entry from the whitelist use `/usr/mailcleaner/bin/manage_wh_html_controls.sh del entry`
+
+To see all whitelists for this feature use `/usr/mailcleaner/bin/manage_wh_html_controls.sh show`
 
 For each server, you then need to restart the Filtering MTA (MailScanner). If you prefer to do it on command line of each machine with `/usr/mailcleaner/etc/init.d/mailscanner restart ms`.
