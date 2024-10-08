@@ -2,6 +2,7 @@
 
 * [Installation](https://github.com/MailCleaner/MailCleaner-Next/wiki/Installation-Guide)
 * [Overview of Admin Interface](https://github.com/MailCleaner/MailCleaner-Next/wiki/Administrator-Interface)
+* [General Administration and Maintenance Issues](https://github.com/MailCleaner/MailCleaner-Next/wiki/General-Administration-and-Maintenance-Issues)
 * [Clustering](https://github.com/MailCleaner/MailCleaner-Next/wiki/Cluster-Configuration)
 * [Upgrading](https://github.com/MailCleaner/MailCleaner-Next/wiki/Upgrading-Guide)
 * [FAQ](https://github.com/MailCleaner/MailCleaner-Next/wiki/FAQ-%E2%80%90-Administrators)
