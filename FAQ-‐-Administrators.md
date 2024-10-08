@@ -112,3 +112,17 @@ There is a tool `/usr/mailcleaner/tools/update_cert.sh` which can automate the d
 ```
 
 You can add this procedure to any automation tools that you might use, such as with a post installation hook for Let's Encrypt's Certbot.
+
+## Whitelisting 
+
+When you set the feature [`Configuration->Content Protection->Message format controls->Password protected archives`](https://github.com/MailCleaner/MailCleaner-Next/wiki/Administrator-Interface#Message-format-controls), all password protected archive files (eg. `.zip` files) will be blocked as if they contain viruses.
+
+You may have the occasional domain which has a legitimate use-case for sending these types of files. In fact, we will actually recommend that you have senders place attachments into a password-protected archiveif they are having a problem with it getting caught by another Content Protection rule, or a virus false-positive. In order to allow this, you can whitelist some domains so that this setting is not enforced.
+
+To do so, please connect to your MailCleaner server (if you use MailCleaner in cluster mode connect to the master). You will need to use the script `/usr/mailcleaner/bin/manage_wh_passwd_archives.sh` in order to add or remove these exceptions. 
+
+To add `domain.tld` to the whitelist for this feature, use `/usr/bin/mailcleaner/manage_wh_passwd_archives.sh add domain.tld`.
+
+To remove `domain.tld` to the whitelist for this feature, use `/usr/mailcleaner/bin/manage_wh_passwd_archives.sh del domain.tld`
+
+For each server, you then need to restart the Filtering MTA (MailScanner). If you prefer to do it on command line of each machine with `/usr/mailcleaner/etc/init.d/mailscanner restart ms`.
