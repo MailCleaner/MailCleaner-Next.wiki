@@ -81,7 +81,7 @@ Example header: `X-ClamSpam: is spam (ScamNailer.Phish.info_AT_noreply.org.UNOFF
 You can manually scan a message with `clamspam` again by either uploading it to the MailCleaner server or locating it's path in the quarantine (as shown here):
 
 ```
-/opt/clamav/bin/clamdscan --config-file=/usr/mailcleaner/etc/clamav/clamd.conf /var/mailcleaner/spam/<domain>/<recipient>/<exim-id>
+/opt/clamav/bin/clamdscan --config-file=/usr/mailcleaner/etc/clamav/clamscand.conf /var/mailcleaner/spam/<domain>/<recipient>/<exim-id>
 ```
 
 ## PreRBLs
