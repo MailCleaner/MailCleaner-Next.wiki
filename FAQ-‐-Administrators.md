@@ -145,6 +145,12 @@ This will add a set of signatures that are more experimental. It should increase
 
 See the info in the User's FAQ for normal false-positive reports. Note that for ClamAV, you can address false-positive reports [directly to them](https://docs.clamav.net/faq/faq-malware-fp-reports.html). However, ensure that the signature does not contain 'UNOFFICIAL' as these signatures do not come from ClamAV themselves. MailCleaner Enterprise Edition provides a wide variety of additional signatures from SecuriteInfo. Please open a ticket if you find a problematic signature with this in the name.
 
+You can manually scan a message or attachment again with `clamd` by either uploading it to the MailCleaner server or locating it's path in the content quarantine (as shown here):
+
+```
+/opt/clamav/bin/clamdscan --config-file=/usr/mailcleaner/etc/clamav/clamd.conf /var/mailcleaner/spool/mailscanner/<date>/<exim-id>/<file>
+```
+
 ## How to release a message from the Content Quarantine
 
 Only an administrator can release items from the Content Quarantine.
