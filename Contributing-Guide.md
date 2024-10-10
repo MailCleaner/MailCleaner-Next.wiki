@@ -12,6 +12,18 @@ Except for Translations, contribution should be made to this repository in the f
 
 To open a Pull Request, you will need to fork the project, make changes to your fork and then use the Open Pull Request button within the GitHub WebUI to request that the changes be merged. Please ensure that you rebase your work on the latest changes from the master branch before opening the pull request.
 
+## Cautions when modifying the MailCleaner source (especially in production)
+
+Given that the MailCleaner source code is licensed under the GPLv4, you can feel free to modify it to meet your needs so long as your changes are likewise made available.
+
+However, please note that modifications can have a detrimental impact on a machine running in production. MailCleaner's [Updater4MC script]() performs updates by pulling changes from the upstream MailCleaner repository. Changes to your local machine, or changing your origin repository to a different upstream can cause your machine to stop receiving updates.
+
+For Enterprise Edition support you **must not change** any MailCleaner file without our agreement in order to maintain your warranty and support level assistance.
+
+If you break MailCleaner code, your warranty will be void and our support time involved in restoring MailCleaner will be charged at the rate of $200 USD per hour.
+
+Assistance via GitHub issues is provided on a best effort basis. If you show a good faith effort to provide valuable contributions to the source code, we will do our best to provide assistance in that effort. If you are working on unsupported boutique modifications, we may provide some assistance, but will generally recommend that you return to the default specifications.
+
 ## Areas where we would appreciate your help
 
 ### Alpha/Beta testing of upcoming major release
