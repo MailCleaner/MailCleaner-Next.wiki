@@ -145,6 +145,23 @@ This will add a set of signatures that are more experimental. It should increase
 
 See the info in the User's FAQ for normal false-positive reports. Note that for ClamAV, you can address false-positive reports [directly to them](https://docs.clamav.net/faq/faq-malware-fp-reports.html). However, ensure that the signature does not contain 'UNOFFICIAL' as these signatures do not come from ClamAV themselves. MailCleaner Enterprise Edition provides a wide variety of additional signatures from SecuriteInfo. Please open a ticket if you find a problematic signature with this in the name.
 
+If you would like to learn about the virus signature, you can search for it like:
+
+```
+mailcleaner:~$ /opt/clamav/bin/sigtool --find-sigs=Sanesecurity.Malware.8890 --datadir=/var/mailcleaner/spool/clamav/ | /opt/clamav/bin/sigtool --decode-sigs
+VIRUS NAME: Sanesecurity.Malware.8890
+TARGET TYPE: MAIL
+OFFSET: *
+DECODED SIGNATURE:
+<a href="http://{WILDCARD_ANY_STRING(LENGTH<=50)}index{WILDCARD_ANY_STRING(LENGTH<=10)}html">READ FULL STORY</a>
+```
+
+As shown here, leave off a `.UNOFFICIAL` suffix, if it exists and search by shorter strings, if you don't find anything. This first searches for the signature using `--find-sigs`, which returns the file that the rule is found in and a machine readable version of the rule. It is then piped to the `--decode-sigs` option which will show it in a human-readable form.
+
+Note that some newer rules (eg. in the `yara` format) are fairly human readable and you can just find the definition by locating which file the signature is in with `grep -R <signature> /var/mailcleaner/spool/clamav`, then browse that file.
+
+You can whitelist a pernicious signature by inserting it's name into a `.ign2` file within the signature directory `/var/mailcleaner/spool/clamav/`. DO NOT use an existing `.ign2` file, unless it is one you created. The existing files well be overwritten during signature updates. You need to restart `clamd` and `clamspamd` to apply the whitelist.
+ 
 You can manually scan a message or attachment again with `clamd` by either uploading it to the MailCleaner server or locating it's path in the content quarantine (as shown here):
 
 ```
