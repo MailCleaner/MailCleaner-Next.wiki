@@ -78,6 +78,12 @@ The ClamSpam module ([`Configuration->Anti-spam->ClamSpam`](https://github.com/M
 
 Example header: `X-ClamSpam: is spam (ScamNailer.Phish.info_AT_noreply.org.UNOFFICIAL), position 7, decisive`
 
+You can manually scan a message with `clamspam` again by either uploading it to the MailCleaner server or locating it's path in the quarantine (as shown here):
+
+```
+/opt/clamav/bin/clamdscan --config-file=/usr/mailcleaner/etc/clamav/clamd.conf /var/mailcleaner/spam/<domain>/<recipient>/<exim-id>
+```
+
 ## PreRBLs
 
 The PreRBLs module ([`Configuration->Anti-spam->PreRBLs`](https://github.com/MailCleaner/MailCleaner-Next/wiki/Administrator-Interface#PreRBLs)) performs DNS lookups for listings of the IP (and perhaps hostname) of the sending SMTP server to any configured RBL server. It will flag the message as spam if a listing is found, because this indicates that the sending machine has a poor reputation (ie. it is know to be a common source of spam).
