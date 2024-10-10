@@ -64,6 +64,14 @@ Note that the SpamC filter also has it's own Bayes plugin which should find simi
 
 See our guide on [reporting false-positives and false-negatives](https://github.com/MailCleaner/MailCleaner-Next/wiki/FAQ-%E2%80%90-Users#how-to-report-an-incorrectly-classified-mail-false-positive-or-false-negative) which provides information on how to help train the Bayes databases.
 
+Note that you can manually run `bogofilter` to see if a message would have been classified differently after a recent Bayes updates you can try:
+
+```
+/opt/bogofilter/bin/bogofilter -c /usr/mailcleaner/etc/mailscanner/prefilters/bogo_nicebayes.cf -vvv < /var/mailcleaner/spam/<domain>/<recipient>/<exim-id> 
+```
+
+The paths provide above are to the `bogofilter` command, then the `nicebayes` configuration file, then an example path to an already quarantined item. This is just information, it will not actually cause the quarantined item to to be re-classified.
+
 ## ClamSpam Module
 
 The ClamSpam module ([`Configuration->Anti-spam->ClamSpam`](https://github.com/MailCleaner/MailCleaner-Next/wiki/Administrator-Interface#ClamSpam)) runs a second ClamAV daemon with specific signatures designed to identify spam instead of viruses. 
