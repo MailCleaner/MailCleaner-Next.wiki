@@ -135,7 +135,7 @@ To activate the GPG agent in order to be able to sign messages, you can run:
 eval $(keychain --eval --agents gpg B0832523)
 ```
 
-which will prompt for the password. You can then require signing by adding this to the `.git/config`:
+where the last argument is the string you noted earlier. This will prompt for the password. You can then require signing by adding this to the `.git/config`:
 
 ```
 [commit]
@@ -160,7 +160,7 @@ Unless you are certain that there have been no changes to the relevant upstream 
 
 Having mixed commits between each can be difficult to resolve and we will probably ask you to rebase and push before we accept any pull request.
 
-## Always work from a branch
+### Always work from a branch
 
 Although it is possible for you to work from `master` on your fork and then make pull requests from there, it is not recommend that you do this. If you decide to make any other unrelated commits, that would then need to be done on a branch that is based prior to any of your unmerged commits.
 
