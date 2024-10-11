@@ -8,7 +8,7 @@ Note that modifications and contributions to the project are bound by the terms 
 
 ## How to Contribute
 
-Except for Translations, contribution should be made to this repository in the form of Issues and Pull Requests. Before opening either, we would ask that you search for existing and closed issues to see if they have been resolved or marked WONTFIX.
+Except for Translations, contribution should be made to this repository in the form of Issues and Pull Requests. Please read [this article](https://github.com/MailCleaner/MailCleaner-Next/wiki/Using-GitHub) if you are new to making contributions via GitHub. Before opening either, we would ask that you search for existing and closed issues to see if they have been resolved or marked WONTFIX.
 
 To open a Pull Request, you will need to fork the project, make changes to your fork and then use the Open Pull Request button within the GitHub WebUI to request that the changes be merged. Please ensure that you rebase your work on the latest changes from the master branch before opening the pull request.
 
