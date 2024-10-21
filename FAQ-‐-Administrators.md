@@ -383,3 +383,57 @@ grep -e "rejected RCPT" /var/mailcleaner/log/exim_stage1/mainlog | wc -l
 ```
 grep -e "Profiled SpamCheck" /var/mailcleaner/log/mailscanner/infolog | wc -l
 ```
+
+## Resize the hard drive partitions
+
+First, you need to ensure that the actual check that the disk size assigned by the hypervisor is correct. Then, check that the OS detects the full size of the disk with:
+
+```
+fdisk -l
+```
+
+If you have recently increased the disk size and the full size does not yet show up, you will need to reboot.
+
+The partition will need to be unmounted in order to resize it. If you want to resize the root partition, this means that you need to mount it from a recovery partition/image. For the `/var` partition, you can simply stop mailcleaner with:
+
+```
+/usr/mailcleaner/etc/init.d/mailcleaner stop
+```
+
+then unmount that partition. If you aren't sure of the partition name, you can check with `lsblk`. It should most likely be `/dev/sda3` or `/dev/vda3`.
+
+```
+umount /dev/sda3
+```
+
+Then destroy the desired partition (this will not alter any files within the partition, it will only modify the partition table. The files will be discovered again when you re-create it):
+
+```
+fdisk -u /dev/sda
+```
+* `p` to print the current state
+* `d` to destroy it and indicate its number
+* `w` to write the changes
+
+Recreate it (with `fdisk` still running, or re-run as above):
+
+* `n` for new
+* `p` for primary
+* indicate its number (same as the one destroyed)
+* make sure to use the same starting position as before (should be the default)
+* `w` to write the changes
+* `q` to finish
+
+Force the kernel to take the changes into account immediately:
+
+```
+partx /dev/sda
+```
+
+If this fails, you have to reboot.
+
+Finally, resize the partition table with (this extends the partition size to match the actual volume size that was provided):
+
+```
+resize2fs /dev/sda3
+```
