@@ -67,6 +67,15 @@ The previous command will automatically run the first-time configuration wizard 
 
 If you already have a MailCleaner installation, you can clone each host one-to-one using the [upgrading](/MailCleaner/MailCleaner-Next/wiki/Upgrading-Guide) guide.
 
+## Running in VMWare?
+
+You can get improved integration using the `openvm-tools` package:
+
+```
+apt-get update
+apt-get install open-vm-tools
+```
+
 ## Bugs
 
 Be aware that this version of MailCleaner, and the installation script are still in development and we can provide no guarantees on stability or complete functionality. [You should expect bugs](/MailCleaner/MailCleaner-Next/wiki/Alpha-Testing#what-to-expect-from-the-alpha). We appreciate anyone who opts to help us test the new release and welcome all bug reports as [Issues](/MailCleaner/MailCleaner-Next/issues) in our GitHub repository.
