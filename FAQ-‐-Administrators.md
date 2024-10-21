@@ -265,3 +265,95 @@ To delete an entry from the whitelist use `/usr/mailcleaner/bin/manage_wh_html_c
 To see all whitelists for this feature use `/usr/mailcleaner/bin/manage_wh_html_controls.sh show`
 
 For each server, you then need to restart the Filtering MTA (MailScanner). If you prefer to do it on command line of each machine with `/usr/mailcleaner/etc/init.d/mailscanner restart ms`.
+
+## What do the values in `/etc/mailcleaner.conf/` mean?
+
+Except where specified (eg. cluster-related values), these settings are configured by `/usr/mailcleaner/scripts/installer/installer.pl` when you initially set up the machine (the script that runs on first login only). They should not be changed manually unless your really know what you are doing. Here is what they represent:
+
+* `SRCDIR` (default: /usr/mailcleaner) - This is the directory of the MailCleaner source repository. This should always be the default value. Historically it has been `/opt/mailcleaner`. That should now be a symlink to `/usr/mailcleaner` for compatibility. Most parts of the code will reference `$SRCDIR` to know the source home, or will use a relative path which makes this prefix irrelevant, however, this path has been the expected path for so long that some code and documentation is written to require it to be there. It would be very dangerous to change this.
+* `VARDIR` (default: /var/mailcleaner) - This is the MailCleaner data directory. It is where the logs, database data, and quarantines, as well as other flag files, etc. are located. Similar to the previous point, this should not be changed.
+* `MCHOSTNAME` - This is the hostname of the appliance you are connected to. It is set up by `` and is use in various places.
+* `HELONAME` - Similar to the previous point, this is a customizable value to be used just for the HELO name in the SMTP banner.
+* `HOSTID` - The unique ID for this host within a cluster. This is also set in `installer.pl`. Enterprise licenses are provided which expect a specific HOST ID and if you want to substitute out a clone of the machine, it will need the same ID.
+* `DEFAULTDOMAIN` - Optional setting, [as configured and described here](https://github.com/MailCleaner/MailCleaner-Next/wiki/Administrator-Interface/#default-domain).
+* `ISMASTER` - Boolean (Y or N) indicating if this machine serves as the master node within a cluster.
+* `MASTERIP` - Required for Slave nodes only. This is the IP or hostname of the Master node (configured with `/usr/mailcleaner/scripts/configuration/slaves.pl`).
+* `MASTERPWD` - Required for Slave nodes only. This is the database password of the Master node (configured with `/usr/mailcleaner/scripts/configuration/slaves.pl`).
+* `MYMAILCLEANERPWD` - The local database password for this host. On the master node, this will match the `MASTERPWD`, but this is not necessarily true for the slaves.
+* `CLIENTID` - For Enterprise Edition, this is the Client ID you entered when registering. It will be used to fetch premium updates.
+* `RESELLERID` - Same as previous for the Reseller ID value.
+* `REGISTERED` - Registration status of your machine. 0 = not registered; 1 = registered for Enterprise Edition; 2 = registered for Community Edition.
+
+## How do I test my LDAP connections
+
+Each of the [Address Verification](https://github.com/MailCleaner/MailCleaner-Next/wiki/Administrator-Interface/#address-verification) and [Authentication](https://github.com/MailCleaner/MailCleaner-Next/wiki/Administrator-Interface/#Authentication) sections of the Domain configuration wizard have mechanisms to test whether the connector works. If it does not seem to be working, the best way to debug this is to try to manually run an `ldapsearch` with the same details from the commandline. This should have more useful feedback, like:
+
+```
+ldapsearch -h ldap.domain.com -b "dc=BindDN" -D BindUser -w 'Passw0rd'
+```
+
+This may show a problem like:
+
+```
+ldap_bind: Invalid credentials (49)
+        additional info: 80090308: LdapErr: DSID-0C0903A9, comment: AcceptSecurityContext error, data 52e, v1db1
+```
+
+which indicates that the password does not match for those bind parameters. Or, you may see that it times out trying to connect.
+
+For 'Address Verification' the -D and -w values should be those of the Bind User and a valid connection should return an LDIF with all of the directory details available to that user. This will be quite long, so you can pipe it to the `less` command to page through the results. The user you are trying to verify should be found in the LDIF output. Our test in the WebUI expects the 'postmaster' address to exist and for the randomly generated address not to exist.
+
+For 'Authentication' you can substitute the Bind User with the user you are trying to test the authentication for and their password. The actual Bind User details provided just check to see if the address exists (as done in the verification step above) before bothering to make authentication attempts against it. With the actual user address, it should return just their LDIF details.
+
+## How do I connect to my MailCleaner from behind a firewall
+
+If you have access to MailCleaner via SSH, but not HTTP(S), you can set up a tunnel to it from whatever machine has SSH access. This can be done like:
+
+```
+ssh root@mailcleaner.remote.host -L 4443:localhost:443
+```
+
+Then you should be able to access the WebUI via the tunnel if you connect to port 4443 on the machine where the tunnel was set up. If this was your localhost, for example, you can point your browser to:
+
+``` 
+https://localhost:4443/admin/
+```
+
+## Managing Web Admin accounts
+
+Typically, you can manage Web Admin accounts via [`Configuration->Accesses`](https://github.com/MailCleaner/MailCleaner-Next/wiki/Administrator-Interface/#Accesses). However, if you don't have lost your admin credentials, you may need to reset or create the account manually in the database.
+
+For all of these steps, you will first need to connect to the database on the Master node (if in a cluster):
+
+```
+mc_mysql -m mc_config
+```
+
+### List admin accounts
+
+First, lets just view your admin account since you may just have the wrong login name. 
+Then you can list the members of the `administrator` table:
+
+```
+SELECT * FROM administrator;
+```
+
+### Create additional admin
+
+If you would like to create a new admin user, you can do so like:
+
+```
+INSERT INTO `administrator` VALUES ('new-admin', md5('password'),'1','1','1','1','1','*','0','default',NULL);
+```
+
+This will create the user 'new-admin' with the maximum 'admin' permissions. It will be easier to reduce this with a different 'admin' account via the Accesses page, rather than to craft the less privileged user manually.
+
+### Update admin account (reset password)
+
+If you would like to just update an existing account, for example to reset the password, you would do so like:
+
+```
+UPDATE  `administrator` SET password = md5('password') WHERE username = 'admin';
+```
+
+It is best to set a temporary password then login and immediately change it so that the `md5('password')` in the mysql history does not contain a legitimate password (pertinent mostly for machines with shared admin access).
