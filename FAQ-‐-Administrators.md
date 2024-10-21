@@ -357,3 +357,29 @@ UPDATE  `administrator` SET password = md5('password') WHERE username = 'admin';
 ```
 
 It is best to set a temporary password then login and immediately change it so that the `md5('password')` in the mysql history does not contain a legitimate password (pertinent mostly for machines with shared admin access).
+
+## Get scanning metrics
+
+### Average mail scan time for spamassassin in seconds
+
+```
+egrep -o -e "[[:digit:]]+\.[[:digit:]] seconds" /var/mailcleaner/log/mailscanner/spamd.log | egrep -o "[[:digit:]]+\.[[:digit:]]" | awk '{ sum += $1; n++} END { if (n > 0) print sum / n; }'
+```
+
+### Number of messages accepted at Stage 1 (Incoming MTA)
+
+```
+grep -e "<=" /var/mailcleaner/log/exim_stage1/mainlog | wc -l
+```
+
+### Number of messages refused at Stage 1 (Incoming MTA)
+
+```
+grep -e "rejected RCPT" /var/mailcleaner/log/exim_stage1/mainlog | wc -l
+```
+
+### Number of messages analyzed by MailScanner
+
+```
+grep -e "Profiled SpamCheck" /var/mailcleaner/log/mailscanner/infolog | wc -l
+```
