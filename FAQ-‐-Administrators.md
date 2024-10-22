@@ -133,7 +133,7 @@ You can allow identify attachments by their Mime Type using [`Configuration->Con
 * script
 * self-extract
 
-If you don't currently have the ClamAV Unofficial Signatures enabled, you can enable them as [instructed here](https://github.com/MailCleaner/MailCleaner-Next/wiki/SpamAssassin-Unofficial-Signatures).
+If you don't currently have the ClamAV Unofficial Signatures enabled, you can enable them as [instructed here](https://github.com/MailCleaner/MailCleaner-Next/wiki/ClamAV-Unofficial-Signatures).
 
 ### Virus False-Positive recommendations
 
