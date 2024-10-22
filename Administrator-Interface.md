@@ -560,7 +560,7 @@ Enables the dangerous content filtering for the domain. That is, content quarant
 
 #### Enable greylisting
 
-Enables the temporary rejection of newly seen domain as configured in Configuration->SMTP->Greylisting.
+Enables the temporary rejection of newly seen domain as configured in Configuration->SMTP->Greylisting. [More details on greylisting](https://github.com/MailCleaner/MailCleaner-Next/wiki/Greylisting).
 
 #### Reject unauthorized messages from this domain
 
