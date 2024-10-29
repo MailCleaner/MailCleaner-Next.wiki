@@ -241,3 +241,7 @@ This rule give a score when the message was identified as spam by our partner Me
 ### MC_URI_EASYMONEY_LVL4
 
 (MailCleaner rule) Message contains a sentence like "claim your free copy" or "Check secret story". This rule detects sentences done with this pattern "one of the words(claim see check) + your + one of the word(free full secret) + one of the word (copy story)"
+
+### MC_CLIENT_CERT_NONE
+
+Header rule that is triggered if no TLS client certificate is found.
